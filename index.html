@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Generador de Planillas Deportivas</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="site-header">
+        <h1>Generador de Planillas Deportivas</h1>
+        <p>Rellena e imprime planillas especializadas para cada deporte</p>
+    </header>
+
+    <div class="sports-selector" role="tablist" aria-label="Seleccionar deporte">
+        <button class="sport-btn active" data-sport="salto">Atletismo - Salto</button>
+        <button class="sport-btn" data-sport="carrera">Atletismo - Carrera</button>
+        <button class="sport-btn" data-sport="lanzamiento">Atletismo - Lanzamiento</button>
+        <button class="sport-btn" data-sport="voleibol">Voleibol</button>
+        <button class="sport-btn" data-sport="futbol">Fútbol</button>
+        <button class="sport-btn" data-sport="baloncesto">Baloncesto</button>
+    </div>
+
+    <div class="container">
+        <div class="form-container">
+            <div class="form-header"><h2>Formulario de Datos</h2></div>
+
+            <!-- FORMULARIO SALTO (ACTUALIZADO) -->
+            <div id="salto-form" class="sport-form active">
+                <div class="form-group">
+                    <label for="prueba-salto">Prueba</label>
+                    <input type="text" id="prueba-salto" placeholder="Ej: Salto Alto">
+                </div>
+                <div class="form-group">
+                    <label for="categoria-salto">Categoría</label>
+                    <input type="text" id="categoria-salto" placeholder="Ej: Sub-15">
+                </div>
+                <div class="form-group">
+                    <label for="genero-salto">Género</label>
+                    <select id="genero-salto">
+                        <option value="Masculino">Masculino</option>
+                        <option value="Femenino">Femenino</option>
+                        <option value="Mixto">Mixto</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="fecha-salto">Fecha</label>
+                    <input type="date" id="fecha-salto">
+                </div>
+
+                <div class="form-group">
+                    <label>Lista de Competidores</label>
+                    <div id="competidores-salto-container">
+                        <div class="competitor-row">
+                            <input type="text" placeholder="Nombre y Apellidos" class="competidor-input">
+                            <input type="text" placeholder="L.E." class="le-input" style="width: 70px;">
+                            <input type="text" placeholder="Altura inicial" class="altura-input" style="width: 95px;">
+                            <input type="text" placeholder="Medidas del Saltómetro" class="saltometro-input" style="width: 130px;">
+                            <input type="text" placeholder="Mejor salto" class="mejor-input" style="width: 95px;">
+                            <input type="text" placeholder="Nulo" class="nulo-input" style="width: 60px;">
+                            <input type="text" placeholder="Puesto" class="puesto-input" style="width: 60px;">
+                            <button class="remove-btn" onclick="removeCompetidor(this)">X</button>
+                        </div>
+                    </div>
+                    <button type="button" onclick="addCompetidor('salto')" class="btn-add">+ Añadir Competidor</button>
+                </div>
+
+                <button class="btn-primary" onclick="generarPreview('salto')">Generar Vista Previa</button>
+            </div>
+
+            <!-- FORMULARIO CARRERA (SIN CAMBIOS) -->
+            <div id="carrera-form" class="sport-form">
+                <div class="form-group">
+                    <label for="prueba-carrera">Prueba</label>
+                    <input type="text" id="prueba-carrera" placeholder="Ej: 100m planos">
+                </div>
+                <div class="form-group">
+                    <label for="categoria-carrera">Categoría</label>
+                    <input type="text" id="categoria-carrera" placeholder="Ej: Sub-15">
+                </div>
+                <div class="form-group">
+                    <label for="pista-carrera">Pista</label>
+                    <input type="text" id="pista-carrera" placeholder="Ej: Pista 1">
+                </div>
+                <div class="form-group">
+                    <label for="fecha-carrera">Fecha</label>
+                    <input type="date" id="fecha-carrera">
+                </div>
+
+                <div class="form-group">
+                    <label>Lista de Competidores (con DNI e I.E.)</label>
+                    <div id="competidores-carrera-container">
+                        <div class="competitor-row">
+                            <input type="text" placeholder="Nombre y Apellidos" class="competidor-input">
+                            <input type="text" placeholder="DNI" class="dni-input" style="width: 100px;">
+                            <input type="text" placeholder="I.E." class="ie-input" style="width: 100px;">
+                            <button class="remove-btn" onclick="removeCompetidor(this)">X</button>
+                        </div>
+                    </div>
+                    <button type="button" onclick="addCompetidor('carrera')" class="btn-add">+ Añadir Competidor</button>
+                </div>
+
+                <button class="btn-primary" onclick="generarPreview('carrera')">Generar Vista Previa</button>
+            </div>
+
+            <!-- FORMULARIO LANZAMIENTO (SIN CAMBIOS) -->
+            <div id="lanzamiento-form" class="sport-form">
+                <div class="form-group">
+                    <label for="prueba-lanzamiento">Prueba</label>
+                    <input type="text" id="prueba-lanzamiento" placeholder="Ej: Lanzamiento de jabalina">
+                </div>
+                <div class="form-group">
+                    <label for="categoria-lanzamiento">Categoría</label>
+                    <input type="text" id="categoria-lanzamiento" placeholder="Ej: Sub-15">
+                </div>
+                <div class="form-group">
+                    <label for="fecha-lanzamiento">Fecha</label>
+                    <input type="date" id="fecha-lanzamiento">
+                </div>
+                <div class="form-group">
+                    <label>Lista de Competidores (con DNI e I.E.)</label>
+                    <div id="competidores-lanzamiento-container">
+                        <div class="competitor-row">
+                            <input type="text" placeholder="Nombre y Apellidos" class="competidor-input">
+                            <input type="text" placeholder="DNI" class="dni-input" style="width: 100px;">
+                            <input type="text" placeholder="I.E." class="ie-input" style="width: 100px;">
+                            <button class="remove-btn" onclick="removeCompetidor(this)">X</button>
+                        </div>
+                    </div>
+                    <button type="button" onclick="addCompetidor('lanzamiento')" class="btn-add">+ Añadir Competidor</button>
+                </div>
+
+                <button class="btn-primary" onclick="generarPreview('lanzamiento')">Generar Vista Previa</button>
+            </div>
+
+            <!-- FORMULARIO VOLEIBOL (SIN CAMBIOS) -->
+            <div id="voleibol-form" class="sport-form">
+                <div class="form-group">
+                    <label for="torneo-voleibol">Torneo/Competencia</label>
+                    <input type="text" id="torneo-voleibol" placeholder="Ej: Torneo Interescolar">
+                </div>
+                <div class="form-group">
+                    <label for="categoria-voleibol">Categoría</label>
+                    <input type="text" id="categoria-voleibol" placeholder="Ej: Sub-17">
+                </div>
+                <div class="form-group">
+                    <label for="fecha-voleibol">Fecha</label>
+                    <input type="date" id="fecha-voleibol">
+                </div>
+                <div class="form-group">
+                    <label for="equipo-local-voleibol">Equipo Local</label>
+                    <input type="text" id="equipo-local-voleibol" placeholder="Nombre del equipo local">
+                </div>
+                <div class="form-group">
+                    <label for="equipo-visitante-voleibol">Equipo Visitante</label>
+                    <input type="text" id="equipo-visitante-voleibol" placeholder="Nombre del equipo visitante">
+                </div>
+                <div class="form-group">
+                    <label>Sets</label>
+                    <div class="sets-row">
+                        <div>
+                            <label>Local</label>
+                            <div class="inline-inputs">
+                                <input type="number" min="0" class="set-score" id="set1-local">
+                                <input type="number" min="0" class="set-score" id="set2-local">
+                                <input type="number" min="0" class="set-score" id="set3-local">
+                                <input type="number" min="0" class="set-score" id="set4-local">
+                                <input type="number" min="0" class="set-score" id="set5-local">
+                            </div>
+                        </div>
+                        <div>
+                            <label>Visitante</label>
+                            <div class="inline-inputs">
+                                <input type="number" min="0" class="set-score" id="set1-visitante">
+                                <input type="number" min="0" class="set-score" id="set2-visitante">
+                                <input type="number" min="0" class="set-score" id="set3-visitante">
+                                <input type="number" min="0" class="set-score" id="set4-visitante">
+                                <input type="number" min="0" class="set-score" id="set5-visitante">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="btn-primary" onclick="generarPreview('voleibol')">Generar Vista Previa</button>
+            </div>
+
+            <!-- FORMULARIO FUTBOL (ACTUALIZADO: jugadores con dorsales) -->
+            <div id="futbol-form" class="sport-form">
+                <div class="form-group">
+                    <label for="torneo-futbol">Torneo/Competencia</label>
+                    <input type="text" id="torneo-futbol" placeholder="Ej: Campeonato Intercolegial">
+                </div>
+                <div class="form-group">
+                    <label for="categoria-futbol">Categoría</label>
+                    <input type="text" id="categoria-futbol" placeholder="Ej: Sub-16">
+                </div>
+                <div class="form-group">
+                    <label for="fecha-futbol">Fecha</label>
+                    <input type="date" id="fecha-futbol">
+                </div>
+                <div class="form-group">
+                    <label for="equipo-local-futbol">Equipo Local</label>
+                    <input type="text" id="equipo-local-futbol" placeholder="Nombre del equipo local">
+                </div>
+                <div class="form-group">
+                    <label for="equipo-visitante-futbol">Equipo Visitante</label>
+                    <input type="text" id="equipo-visitante-futbol" placeholder="Nombre del equipo visitante">
+                </div>
+
+                <div class="form-group">
+                    <label>Jugadores - Local</label>
+                    <div id="jugadores-futbol-local-container">
+                        <div class="jugador-row">
+                            <input type="text" placeholder="Nombre del jugador" class="nombre-jugador">
+                            <input type="number" placeholder="Dorsal" class="dorsal-jugador" style="width:80px;">
+                            <button class="remove-btn" onclick="removeCompetidor(this)">X</button>
+                        </div>
+                    </div>
+                    <button type="button" onclick="addJugador('futbol-local')" class="btn-add">+ Añadir Jugador Local</button>
+                </div>
+
+                <div class="form-group">
+                    <label>Jugadores - Visitante</label>
+                    <div id="jugadores-futbol-visitante-container">
+                        <div class="jugador-row">
+                            <input type="text" placeholder="Nombre del jugador" class="nombre-jugador">
+                            <input type="number" placeholder="Dorsal" class="dorsal-jugador" style="width:80px;">
+                            <button class="remove-btn" onclick="removeCompetidor(this)">X</button>
+                        </div>
+                    </div>
+                    <button type="button" onclick="addJugador('futbol-visitante')" class="btn-add">+ Añadir Jugador Visitante</button>
+                </div>
+
+                <div class="form-group">
+                    <label for="goles-local-futbol">Goles - Local</label>
+                    <input type="number" min="0" id="goles-local-futbol">
+                </div>
+                <div class="form-group">
+                    <label for="goles-visitante-futbol">Goles - Visitante</label>
+                    <input type="number" min="0" id="goles-visitante-futbol">
+                </div>
+                <div class="form-group">
+                    <label for="incidencias-futbol">Incidencias (tarjetas, goles, etc.)</label>
+                    <textarea id="incidencias-futbol" rows="4" placeholder="Detalle de goles, tarjetas, cambios..."></textarea>
+                </div>
+
+                <button class="btn-primary" onclick="generarPreview('futbol')">Generar Vista Previa</button>
+            </div>
+
+            <!-- FORMULARIO BALONCESTO (ACTUALIZADO: cuartos y jugadores) -->
+            <div id="baloncesto-form" class="sport-form">
+                <div class="form-group">
+                    <label for="torneo-baloncesto">Torneo/Competencia</label>
+                    <input type="text" id="torneo-baloncesto" placeholder="Ej: Liga Escolar">
+                </div>
+                <div class="form-group">
+                    <label for="categoria-baloncesto">Categoría</label>
+                    <input type="text" id="categoria-baloncesto" placeholder="Ej: Sub-14">
+                </div>
+                <div class="form-group">
+                    <label for="fecha-baloncesto">Fecha</label>
+                    <input type="date" id="fecha-baloncesto">
+                </div>
+                <div class="form-group">
+                    <label for="equipo-local-baloncesto">Equipo Local</label>
+                    <input type="text" id="equipo-local-baloncesto" placeholder="Nombre del equipo local">
+                </div>
+                <div class="form-group">
+                    <label for="equipo-visitante-baloncesto">Equipo Visitante</label>
+                    <input type="text" id="equipo-visitante-baloncesto" placeholder="Nombre del equipo visitante">
+                </div>
+
+                <div class="form-group">
+                    <label>Puntos - Local</label>
+                    <input type="number" min="0" id="puntos-local-baloncesto">
+                </div>
+                <div class="form-group">
+                    <label>Puntos - Visitante</label>
+                    <input type="number" min="0" id="puntos-visitante-baloncesto">
+                </div>
+
+                <div class="form-group">
+                    <label>Puntos por cuarto - Local</label>
+                    <div class="inline-inputs">
+                        <input type="number" min="0" class="cuartos-local" placeholder="Q1">
+                        <input type="number" min="0" class="cuartos-local" placeholder="Q2">
+                        <input type="number" min="0" class="cuartos-local" placeholder="Q3">
+                        <input type="number" min="0" class="cuartos-local" placeholder="Q4">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Puntos por cuarto - Visitante</label>
+                    <div class="inline-inputs">
+                        <input type="number" min="0" class="cuartos-visitante" placeholder="Q1">
+                        <input type="number" min="0" class="cuartos-visitante" placeholder="Q2">
+                        <input type="number" min="0" class="cuartos-visitante" placeholder="Q3">
+                        <input type="number" min="0" class="cuartos-visitante" placeholder="Q4">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Jugadores</label>
+                    <div id="jugadores-basket-container">
+                        <div class="jugador-row">
+                            <input type="text" placeholder="Nombre del jugador" class="nombre-jugador">
+                            <input type="number" placeholder="Dorsal" class="dorsal-jugador" style="width:80px;">
+                            <button class="remove-btn" onclick="removeCompetidor(this)">X</button>
+                        </div>
+                    </div>
+                    <button type="button" onclick="addJugador('basket')" class="btn-add">+ Añadir Jugador</button>
+                </div>
+
+                <button class="btn-primary" onclick="generarPreview('baloncesto')">Generar Vista Previa</button>
+            </div>
+
+        </div>
+
+        <div class="preview-container">
+            <div class="preview-header"><h2>Vista Previa</h2></div>
+            <div id="preview" class="preview-content"></div>
+
+            <div class="no-print" style="text-align:center; margin-top:1rem;">
+                <button class="btn-print" onclick="window.print()">Imprimir Plantilla</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- SCRIPT PRINCIPAL -->
+    <script>
+        // --- Manejo botones deporte ---
+        document.querySelectorAll('.sport-btn').forEach(button => {
+            button.addEventListener('click', () => {
+                const sport = button.getAttribute('data-sport');
+                document.querySelectorAll('.sport-btn').forEach(b => b.classList.remove('active'));
+                document.querySelectorAll('.sport-form').forEach(f => f.classList.remove('active'));
+                button.classList.add('active');
+                const form = document.getElementById(`${sport}-form`);
+                if (form) form.classList.add('active');
+                generarPreview(sport);
+            });
+        });
+
+        // --- Añadir competidor (genérico) ---
+        function addCompetidor(sport) {
+            const container = document.getElementById(`competidores-${sport}-container`);
+            if (!container) return;
+            const competitorRow = document.createElement('div');
+            competitorRow.className = 'competitor-row';
+
+            if (sport === 'salto') {
+                competitorRow.innerHTML = `
+                    <input type="text" placeholder="Nombre y Apellidos" class="competidor-input">
+                    <input type="text" placeholder="L.E." class="le-input" style="width:70px;">
+                    <input type="text" placeholder="Altura inicial" class="altura-input" style="width:95px;">
+                    <input type="text" placeholder="Medidas del Saltómetro" class="saltometro-input" style="width:130px;">
+                    <input type="text" placeholder="Mejor salto" class="mejor-input" style="width:95px;">
+                    <input type="text" placeholder="Nulo" class="nulo-input" style="width:60px;">
+                    <input type="text" placeholder="Puesto" class="puesto-input" style="width:60px;">
+                    <button class="remove-btn" onclick="removeCompetidor(this)">X</button>
+                `;
+            } else {
+                // caso carrera, lanzamiento (con DNI e I.E.)
+                competitorRow.innerHTML = `
+                    <input type="text" placeholder="Nombre y Apellidos" class="competidor-input">
+                    <input type="text" placeholder="DNI" class="dni-input" style="width:100px;">
+                    <input type="text" placeholder="I.E." class="ie-input" style="width:100px;">
+                    <button class="remove-btn" onclick="removeCompetidor(this)">X</button>
+                `;
+            }
+
+            container.appendChild(competitorRow);
+        }
+
+        // --- Añadir jugador (baloncesto / futbol) ---
+        function addJugador(mode) {
+            // mode: 'basket', 'futbol-local', 'futbol-visitante'
+            let containerId = '';
+            if (mode === 'basket') containerId = 'jugadores-basket-container';
+            if (mode === 'futbol-local') containerId = 'jugadores-futbol-local-container';
+            if (mode === 'futbol-visitante') containerId = 'jugadores-futbol-visitante-container';
+            const container = document.getElementById(containerId);
+            if (!container) return;
+            const row = document.createElement('div');
+            row.className = 'jugador-row';
+            row.innerHTML = `
+                <input type="text" placeholder="Nombre del jugador" class="nombre-jugador">
+                <input type="number" placeholder="Dorsal" class="dorsal-jugador" style="width:80px;">
+                <button class="remove-btn" onclick="removeCompetidor(this)">X</button>
+            `;
+            container.appendChild(row);
+        }
+
+        // --- Eliminar fila (competidor/jugador) ---
+        function removeCompetidor(button) {
+            const row = button.closest('.competitor-row') || button.closest('.jugador-row');
+            if (!row) return;
+            // evita eliminar la última fila de su contenedor
+            const parent = row.parentElement;
+            const similar = parent.querySelectorAll('.competitor-row, .jugador-row');
+            if (similar.length > 1) row.remove();
+        }
+
+        // --- Generar Vista Previa (todos los deportes) ---
+        function generarPreview(sport) {
+            let previewHTML = '';
+
+            switch (sport) {
+                // ---------------- SALTO ----------------
+                case 'salto': {
+                    const prueba = document.getElementById('prueba-salto').value || '[Prueba]';
+                    const categoria = document.getElementById('categoria-salto').value || '[Categoría]';
+                    const genero = document.getElementById('genero-salto').value || '[Género]';
+                    const fecha = document.getElementById('fecha-salto').value || '[Fecha]';
+
+                    const competidores = [];
+                    document.querySelectorAll('#competidores-salto-container .competitor-row').forEach(row => {
+                        competidores.push({
+                            nombre: row.querySelector('.competidor-input')?.value || '',
+                            le: row.querySelector('.le-input')?.value || '',
+                            altura: row.querySelector('.altura-input')?.value || '',
+                            saltometro: row.querySelector('.saltometro-input')?.value || '',
+                            mejor: row.querySelector('.mejor-input')?.value || '',
+                            nulo: row.querySelector('.nulo-input')?.value || '',
+                            puesto: row.querySelector('.puesto-input')?.value || ''
+                        });
+                    });
+
+                    previewHTML = `
+                        <div class="template-title">PLANILLA DE SALTO</div>
+                        <div class="template-subtitle">Competencia de Atletismo</div>
+                        <div class="template-info">
+                            <div class="info-item"><strong>PRUEBA:</strong> ${prueba}</div>
+                            <div class="info-item"><strong>CATEGORÍA:</strong> ${categoria}</div>
+                            <div class="info-item"><strong>GÉNERO:</strong> ${genero}</div>
+                            <div class="info-item"><strong>FECHA:</strong> ${fecha}</div>
+                        </div>
+
+                        <table class="template">
+                            <thead>
+                                <tr>
+                                    <th>N°</th>
+                                    <th>Nombre y Apellidos</th>
+                                    <th>L.E.</th>
+                                    <th>Altura inicial</th>
+                                    <th>Medidas del Saltómetro</th>
+                                    <th>Mejor salto</th>
+                                    <th>Nulo</th>
+                                    <th>Puesto</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${competidores.map((c, i) => `
+                                    <tr>
+                                        <td>${i + 1}</td>
+                                        <td>${c.nombre || '[Nombre]'}</td>
+                                        <td>${c.le}</td>
+                                        <td>${c.altura}</td>
+                                        <td>${c.saltometro}</td>
+                                        <td>${c.mejor}</td>
+                                        <td>${c.nulo}</td>
+                                        <td>${c.puesto}</td>
+                                    </tr>
+                                `).join('')}
+                            </tbody>
+                        </table>
+
+                        <div class="template-footer">
+                            <div class="signature-box">FIRMA:</div>
+                            <div class="signature-box">JUEZ 01:</div>
+                            <div class="signature-box">JUEZ 02:</div>
+                        </div>
+                    `;
+                    break;
+                }
+
+                // ---------------- CARRERA ----------------
+                case 'carrera': {
+                    const prueba = document.getElementById('prueba-carrera').value || '[Prueba]';
+                    const categoria = document.getElementById('categoria-carrera').value || '[Categoría]';
+                    const pista = document.getElementById('pista-carrera').value || '[Pista]';
+                    const fecha = document.getElementById('fecha-carrera').value || '[Fecha]';
+
+                    const competidores = [];
+                    document.querySelectorAll('#competidores-carrera-container .competitor-row').forEach(row => {
+                        competidores.push({
+                            nombre: row.querySelector('.competidor-input')?.value || '',
+                            dni: row.querySelector('.dni-input')?.value || '',
+                            ie: row.querySelector('.ie-input')?.value || ''
+                        });
+                    });
+
+                    previewHTML = `
+                        <div class="template-title">PLANILLA DE CARRERAS</div>
+                        <div class="template-info">
+                            <div class="info-item"><strong>PRUEBA:</strong> ${prueba}</div>
+                            <div class="info-item"><strong>CATEGORÍA:</strong> ${categoria}</div>
+                            <div class="info-item"><strong>PISTA:</strong> ${pista}</div>
+                            <div class="info-item"><strong>FECHA:</strong> ${fecha}</div>
+                        </div>
+                        <table class="template">
+                            <thead>
+                                <tr>
+                                    <th>N°</th>
+                                    <th>Nombres y Apellidos</th>
+                                    <th>DNI</th>
+                                    <th>I.E.</th>
+                                    <th>Tiempo</th>
+                                    <th>Puesto</th>
+                                    <th>Observaciones</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${competidores.map((c,i) => `
+                                    <tr>
+                                        <td>${i+1}</td>
+                                        <td>${c.nombre || '[Nombre]'}</td>
+                                        <td>${c.dni}</td>
+                                        <td>${c.ie}</td>
+                                        <td></td><td></td><td></td>
+                                    </tr>
+                                `).join('')}
+                            </tbody>
+                        </table>
+                    `;
+                    break;
+                }
+
+                // ---------------- LANZAMIENTO ----------------
+                case 'lanzamiento': {
+                    const prueba = document.getElementById('prueba-lanzamiento').value || '[Prueba]';
+                    const categoria = document.getElementById('categoria-lanzamiento').value || '[Categoría]';
+                    const fecha = document.getElementById('fecha-lanzamiento').value || '[Fecha]';
+
+                    const competidores = [];
+                    document.querySelectorAll('#competidores-lanzamiento-container .competitor-row').forEach(row => {
+                        competidores.push({
+                            nombre: row.querySelector('.competidor-input')?.value || '',
+                            dni: row.querySelector('.dni-input')?.value || '',
+                            ie: row.querySelector('.ie-input')?.value || ''
+                        });
+                    });
+
+                    previewHTML = `
+                        <div class="template-title">PLANILLA DE LANZAMIENTOS</div>
+                        <div class="template-info">
+                            <div class="info-item"><strong>PRUEBA:</strong> ${prueba}</div>
+                            <div class="info-item"><strong>CATEGORÍA:</strong> ${categoria}</div>
+                            <div class="info-item"><strong>FECHA:</strong> ${fecha}</div>
+                        </div>
+                        <table class="template">
+                            <thead>
+                                <tr>
+                                    <th>Orden</th><th>Nombres y Apellidos</th><th>DNI</th><th>I.E.</th>
+                                    <th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>Mejor Marca</th><th>Puesto</th><th>Observaciones</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${competidores.map((c,i) => `
+                                    <tr>
+                                        <td>${i+1}</td>
+                                        <td>${c.nombre || '[Nombre]'}</td>
+                                        <td>${c.dni}</td>
+                                        <td>${c.ie}</td>
+                                        <td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+                                    </tr>
+                                `).join('')}
+                            </tbody>
+                        </table>
+                    `;
+                    break;
+                }
+
+                // ---------------- VOLEIBOL ----------------
+                case 'voleibol': {
+                    const torneo = document.getElementById('torneo-voleibol').value || '[Torneo]';
+                    const categoria = document.getElementById('categoria-voleibol').value || '[Categoría]';
+                    const fecha = document.getElementById('fecha-voleibol').value || '[Fecha]';
+                    const local = document.getElementById('equipo-local-voleibol').value || '[Local]';
+                    const visitante = document.getElementById('equipo-visitante-voleibol').value || '[Visitante]';
+
+                    const setsLocal = [
+                        document.getElementById('set1-local').value || '0',
+                        document.getElementById('set2-local').value || '0',
+                        document.getElementById('set3-local').value || '0',
+                        document.getElementById('set4-local').value || '0',
+                        document.getElementById('set5-local').value || '0'
+                    ];
+                    const setsVisitante = [
+                        document.getElementById('set1-visitante').value || '0',
+                        document.getElementById('set2-visitante').value || '0',
+                        document.getElementById('set3-visitante').value || '0',
+                        document.getElementById('set4-visitante').value || '0',
+                        document.getElementById('set5-visitante').value || '0'
+                    ];
+
+                    previewHTML = `
+                        <div class="template-title">PLANILLA DE VOLEIBOL</div>
+                        <div class="template-subtitle">${torneo}</div>
+                        <div class="template-info">
+                            <div class="info-item"><strong>CATEGORIA:</strong> ${categoria}</div>
+                            <div class="info-item"><strong>FECHA:</strong> ${fecha}</div>
+                        </div>
+                        <div style="display:flex; justify-content:space-between;">
+                            <div><strong>Local:</strong> ${local}</div>
+                            <div><strong>Visitante:</strong> ${visitante}</div>
+                        </div>
+                        <table class="template">
+                            <thead>
+                                <tr><th>Set</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>Total</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>${local}</strong></td>
+                                    <td>${setsLocal[0]}</td><td>${setsLocal[1]}</td><td>${setsLocal[2]}</td><td>${setsLocal[3]}</td><td>${setsLocal[4]}</td>
+                                    <td></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>${visitante}</strong></td>
+                                    <td>${setsVisitante[0]}</td><td>${setsVisitante[1]}</td><td>${setsVisitante[2]}</td><td>${setsVisitante[3]}</td><td>${setsVisitante[4]}</td>
+                                    <td></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    `;
+                    break;
+                }
+
+                // ---------------- FUTBOL ----------------
+                case 'futbol': {
+                    const torneo = document.getElementById('torneo-futbol').value || '[Torneo]';
+                    const categoria = document.getElementById('categoria-futbol').value || '[Categoría]';
+                    const fecha = document.getElementById('fecha-futbol').value || '[Fecha]';
+                    const local = document.getElementById('equipo-local-futbol').value || '[Local]';
+                    const visitante = document.getElementById('equipo-visitante-futbol').value || '[Visitante]';
+                    const golesLocal = document.getElementById('goles-local-futbol').value || '0';
+                    const golesVisitante = document.getElementById('goles-visitante-futbol').value || '0';
+                    const incidencias = document.getElementById('incidencias-futbol').value || '';
+
+                    const jugadoresLocal = [];
+                    document.querySelectorAll('#jugadores-futbol-local-container .jugador-row').forEach(row => {
+                        jugadoresLocal.push({
+                            nombre: row.querySelector('.nombre-jugador')?.value || '',
+                            dorsal: row.querySelector('.dorsal-jugador')?.value || ''
+                        });
+                    });
+
+                    const jugadoresVisit = [];
+                    document.querySelectorAll('#jugadores-futbol-visitante-container .jugador-row').forEach(row => {
+                        jugadoresVisit.push({
+                            nombre: row.querySelector('.nombre-jugador')?.value || '',
+                            dorsal: row.querySelector('.dorsal-jugador')?.value || ''
+                        });
+                    });
+
+                    previewHTML = `
+                        <div class="template-title">PLANILLA DE FÚTBOL</div>
+                        <div class="template-subtitle">${torneo}</div>
+                        <div class="template-info">
+                            <div class="info-item"><strong>CATEGORIA:</strong> ${categoria}</div>
+                            <div class="info-item"><strong>FECHA:</strong> ${fecha}</div>
+                        </div>
+
+                        <div style="display:flex; justify-content:space-between; align-items:center;">
+                            <div><strong>Local:</strong> ${local}</div>
+                            <div style="text-align:center;"><h2>Resultado: ${golesLocal} - ${golesVisitante}</h2></div>
+                            <div><strong>Visitante:</strong> ${visitante}</div>
+                        </div>
+
+                        <h4>Jugadores - Local</h4>
+                        <table class="template">
+                            <thead><tr><th>#</th><th>Nombre</th><th>Dorsal</th></tr></thead>
+                            <tbody>
+                                ${jugadoresLocal.map((j, idx) => `
+                                    <tr><td>${idx+1}</td><td>${j.nombre}</td><td>${j.dorsal}</td></tr>
+                                `).join('')}
+                            </tbody>
+                        </table>
+
+                        <h4>Jugadores - Visitante</h4>
+                        <table class="template">
+                            <thead><tr><th>#</th><th>Nombre</th><th>Dorsal</th></tr></thead>
+                            <tbody>
+                                ${jugadoresVisit.map((j, idx) => `
+                                    <tr><td>${idx+1}</td><td>${j.nombre}</td><td>${j.dorsal}</td></tr>
+                                `).join('')}
+                            </tbody>
+                        </table>
+
+                        <div style="margin-top:1rem;">
+                            <h4>Incidencias</h4>
+                            <div class="incidencias-box">${incidencias.split('\n').map(l => `<p>${l}</p>`).join('')}</div>
+                        </div>
+                    `;
+                    break;
+                }
+
+                // ---------------- BALONCESTO ----------------
+                case 'baloncesto': {
+                    const torneo = document.getElementById('torneo-baloncesto').value || '[Torneo]';
+                    const categoria = document.getElementById('categoria-baloncesto').value || '[Categoría]';
+                    const fecha = document.getElementById('fecha-baloncesto').value || '[Fecha]';
+                    const local = document.getElementById('equipo-local-baloncesto').value || '[Local]';
+                    const visitante = document.getElementById('equipo-visitante-baloncesto').value || '[Visitante]';
+                    const puntosLocal = document.getElementById('puntos-local-baloncesto').value || '0';
+                    const puntosVisitante = document.getElementById('puntos-visitante-baloncesto').value || '0';
+
+                    const cuartosLocal = Array.from(document.querySelectorAll('.cuartos-local')).map(i => i.value || '0');
+                    const cuartosVisit = Array.from(document.querySelectorAll('.cuartos-visitante')).map(i => i.value || '0');
+
+                    const jugadores = [];
+                    document.querySelectorAll('#jugadores-basket-container .jugador-row').forEach(row => {
+                        jugadores.push({
+                            nombre: row.querySelector('.nombre-jugador')?.value || '',
+                            dorsal: row.querySelector('.dorsal-jugador')?.value || ''
+                        });
+                    });
+
+                    previewHTML = `
+                        <div class="template-title">PLANILLA DE BALONCESTO</div>
+                        <div class="template-subtitle">${torneo}</div>
+                        <div class="template-info">
+                            <div class="info-item"><strong>CATEGORIA:</strong> ${categoria}</div>
+                            <div class="info-item"><strong>FECHA:</strong> ${fecha}</div>
+                        </div>
+
+                        <div style="display:flex; justify-content:space-between; align-items:center;">
+                            <div><strong>${local}</strong> (${puntosLocal} pts)</div>
+                            <div><strong>${visitante}</strong> (${puntosVisitante} pts)</div>
+                        </div>
+
+                        <table class="template">
+                            <thead><tr><th>Cuarto</th><th>${local}</th><th>${visitante}</th></tr></thead>
+                            <tbody>
+                                ${[1,2,3,4].map(i => `
+                                    <tr>
+                                        <td>${i}</td>
+                                        <td>${cuartosLocal[i-1] || '0'}</td>
+                                        <td>${cuartosVisit[i-1] || '0'}</td>
+                                    </tr>
+                                `).join('')}
+                            </tbody>
+                        </table>
+
+                        <h4>Jugadores</h4>
+                        <table class="template">
+                            <thead><tr><th>#</th><th>Nombre</th><th>Dorsal</th></tr></thead>
+                            <tbody>
+                                ${jugadores.map((j, idx) => `
+                                    <tr><td>${idx+1}</td><td>${j.nombre}</td><td>${j.dorsal}</td></tr>
+                                `).join('')}
+                            </tbody>
+                        </table>
+                    `;
+                    break;
+                }
+
+                default:
+                    previewHTML = '<p>Selecciona un deporte para ver la vista previa.</p>';
+            }
+
+            document.getElementById('preview').innerHTML = previewHTML;
+        }
+
+        // --- Fecha por defecto y preview inicial ---
+        window.onload = function() {
+            const today = new Date().toISOString().split('T')[0];
+            ['fecha-salto','fecha-carrera','fecha-lanzamiento','fecha-voleibol','fecha-futbol','fecha-baloncesto'].forEach(id => {
+                const el = document.getElementById(id); if (el) el.value = today;
+            });
+            generarPreview('salto');
+        };
+    </script>
+</body>
+</html>
